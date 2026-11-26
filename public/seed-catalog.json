@@ -1,0 +1,1155 @@
+{
+  "products": [
+    {
+      "id": "d0",
+      "name": "Gir Cow Ghee",
+      "cat": "Ghee",
+      "size": "5 L",
+      "mrp": 14999,
+      "price": 12900,
+      "coupon": "PURE15",
+      "rating": 4.9,
+      "reviews": 1871,
+      "tag": "Best Seller",
+      "subtitle": "From pure Gir cow milk",
+      "desc": "Golden, aromatic ghee crafted for everyday cooking and finishing.",
+      "why": [
+        "Deep aroma and rich mouthfeel",
+        "Ideal for rotis, dal, khichdi and sweets",
+        "Premium family-size jar for repeat kitchens"
+      ],
+      "usage": [
+        "Drizzle over rotis or rice",
+        "Use in tadka, sweets and festive cooking",
+        "Enjoy a spoonful with warm food"
+      ],
+      "store": "Store tightly closed in a cool, dry place away from direct sunlight.",
+      "inside": "Ghee",
+      "offer": "15% + 3% OFF",
+      "img": "/assets/images/d0-front.webp",
+      "accent": "#b9681d",
+      "ingredients": "Pure ghee",
+      "aplus": {
+        "headline": "Why Amrit Gir Cow Ghee works in real kitchens",
+        "points": [
+          "Deep aroma and rich mouthfeel",
+          "Ideal for rotis, dal, khichdi and sweets",
+          "Premium family-size jar for repeat kitchens",
+          "Pack size: 5 L • Designed for practical home use"
+        ],
+        "usageTitle": "How to use",
+        "usageCopy": [
+          "Drizzle over rotis or rice",
+          "Use in tadka, sweets and festive cooking",
+          "Enjoy a spoonful with warm food"
+        ],
+        "careTitle": "Storage & care",
+        "careCopy": [
+          "Store tightly closed in a cool, dry place away from direct sunlight.",
+          "Always reseal carefully and use clean utensils where applicable."
+        ],
+        "fitTitle": "Best fit",
+        "fitCopy": [
+          "Ideal for: From pure Gir cow milk",
+          "See the pack size and serving suggestions in the product guide.",
+          "Use the pack size to choose the right fit for your home."
+        ]
+      },
+      "backImg": "/assets/images/d0-back.webp",
+      "infoImg": "/assets/images/d0-info.webp",
+      "stock": 18,
+      "active": true
+    },
+    {
+      "id": "d1",
+      "name": "Desi Cow Ghee",
+      "cat": "Ghee",
+      "size": "5 L",
+      "mrp": 12999,
+      "price": 10900,
+      "coupon": "PURE15",
+      "rating": 4.9,
+      "reviews": 1628,
+      "tag": "Traditional Pick",
+      "subtitle": "From indigenous desi cows",
+      "desc": "Balanced, everyday premium ghee with a smooth finish.",
+      "why": [
+        "Versatile for daily cooking",
+        "Comforting traditional taste",
+        "Great for parathas, rice and homemade mithai"
+      ],
+      "usage": [
+        "Daily meals and tadka",
+        "Mix with hot khichdi or dal",
+        "Use in laddoo and halwa"
+      ],
+      "store": "Store in a cool, dry cupboard with lid sealed after every use.",
+      "inside": "Ghee",
+      "offer": "15% + 3% OFF",
+      "img": "/assets/images/d1-front.webp",
+      "accent": "#4e6b20",
+      "ingredients": "Pure ghee",
+      "aplus": {
+        "headline": "Why Amrit Desi Cow Ghee works in real kitchens",
+        "points": [
+          "Versatile for daily cooking",
+          "Comforting traditional taste",
+          "Great for parathas, rice and homemade mithai",
+          "Pack size: 5 L • Designed for practical home use"
+        ],
+        "usageTitle": "How to use",
+        "usageCopy": [
+          "Daily meals and tadka",
+          "Mix with hot khichdi or dal",
+          "Use in laddoo and halwa"
+        ],
+        "careTitle": "Storage & care",
+        "careCopy": [
+          "Store in a cool, dry cupboard with lid sealed after every use.",
+          "Always reseal carefully and use clean utensils where applicable."
+        ],
+        "fitTitle": "Best fit",
+        "fitCopy": [
+          "Ideal for: From indigenous desi cows",
+          "See the pack size and serving suggestions in the product guide.",
+          "Use the pack size to choose the right fit for your home."
+        ]
+      },
+      "backImg": "/assets/images/d1-back.webp",
+      "infoImg": "/assets/images/d1-info.webp",
+      "stock": 18,
+      "active": true
+    },
+    {
+      "id": "d2",
+      "name": "Buffalo Ghee",
+      "cat": "Ghee",
+      "size": "5 L",
+      "mrp": 10999,
+      "price": 8900,
+      "coupon": "PURE15",
+      "rating": 4.8,
+      "reviews": 914,
+      "tag": "Rich & Creamy",
+      "subtitle": "From fresh buffalo milk",
+      "desc": "Full-bodied ghee with a creamy finish for indulgent cooking.",
+      "why": [
+        "Fuller, creamier profile",
+        "Works beautifully in richer dishes",
+        "Excellent for big family batches"
+      ],
+      "usage": [
+        "For halwa, curries and bakery applications",
+        "Finish gravies for a richer taste",
+        "Serve warm over rice or breads"
+      ],
+      "store": "Keep capped and stored in a dry area at room temperature.",
+      "inside": "Ghee",
+      "offer": "15% + 3% OFF",
+      "img": "/assets/images/d2-front.webp",
+      "accent": "#5c3f7f",
+      "ingredients": "Pure ghee",
+      "aplus": {
+        "headline": "Why Amrit Buffalo Ghee works in real kitchens",
+        "points": [
+          "Fuller, creamier profile",
+          "Works beautifully in richer dishes",
+          "Excellent for big family batches",
+          "Pack size: 5 L • Designed for practical home use"
+        ],
+        "usageTitle": "How to use",
+        "usageCopy": [
+          "For halwa, curries and bakery applications",
+          "Finish gravies for a richer taste",
+          "Serve warm over rice or breads"
+        ],
+        "careTitle": "Storage & care",
+        "careCopy": [
+          "Keep capped and stored in a dry area at room temperature.",
+          "Always reseal carefully and use clean utensils where applicable."
+        ],
+        "fitTitle": "Best fit",
+        "fitCopy": [
+          "Ideal for: From fresh buffalo milk",
+          "See the pack size and serving suggestions in the product guide.",
+          "Use the pack size to choose the right fit for your home."
+        ]
+      },
+      "backImg": "/assets/images/d2-back.webp",
+      "infoImg": "/assets/images/d2-info.webp",
+      "stock": 18,
+      "active": true
+    },
+    {
+      "id": "d3",
+      "name": "Chhas",
+      "cat": "Fresh Dairy",
+      "size": "1 L",
+      "mrp": 139,
+      "price": 119,
+      "coupon": "FRESH5",
+      "rating": 4.8,
+      "reviews": 668,
+      "tag": "Cooling Favourite",
+      "subtitle": "Traditional buttermilk",
+      "desc": "A refreshing everyday drink best served chilled.",
+      "why": [
+        "Meal-friendly refreshment",
+        "Light and easy to pair",
+        "Best enjoyed cold in warm weather"
+      ],
+      "usage": [
+        "Serve chilled with lunch",
+        "Add roasted cumin or mint",
+        "Enjoy after a spicy meal"
+      ],
+      "store": "Refrigerate and consume fresh after opening.",
+      "inside": "Traditional buttermilk",
+      "offer": "5% + 3% OFF",
+      "img": "/assets/images/d3-front.webp",
+      "accent": "#4a7e31",
+      "ingredients": "Traditional buttermilk",
+      "aplus": {
+        "headline": "Why Amrit Chhas works in real kitchens",
+        "points": [
+          "Meal-friendly refreshment",
+          "Light and easy to pair",
+          "Best enjoyed cold in warm weather",
+          "Pack size: 1 L • Designed for practical home use"
+        ],
+        "usageTitle": "How to use",
+        "usageCopy": [
+          "Serve chilled with lunch",
+          "Add roasted cumin or mint",
+          "Enjoy after a spicy meal"
+        ],
+        "careTitle": "Storage & care",
+        "careCopy": [
+          "Refrigerate and consume fresh after opening.",
+          "Always reseal carefully and use clean utensils where applicable."
+        ],
+        "fitTitle": "Best fit",
+        "fitCopy": [
+          "Ideal for: Traditional buttermilk",
+          "See the pack size and serving suggestions in the product guide.",
+          "Use the pack size to choose the right fit for your home."
+        ]
+      },
+      "backImg": "/assets/images/d3-back.webp",
+      "infoImg": "/assets/images/d3-info.webp",
+      "stock": 32,
+      "active": true
+    },
+    {
+      "id": "d4",
+      "name": "Dahi",
+      "cat": "Fresh Dairy",
+      "size": "500 g",
+      "mrp": 179,
+      "price": 149,
+      "coupon": "FRESH5",
+      "rating": 4.8,
+      "reviews": 953,
+      "tag": "Daily Essential",
+      "subtitle": "Thick & creamy curd",
+      "desc": "A thick and versatile dairy staple for everyday meals.",
+      "why": [
+        "Smooth, thick texture",
+        "Works for raita, curd rice and marinades",
+        "A refrigerator essential"
+      ],
+      "usage": [
+        "Serve with meals",
+        "Use in raita and marinades",
+        "Whisk for lassi or smoothies"
+      ],
+      "store": "Keep refrigerated and use a clean spoon every time.",
+      "inside": "Curd",
+      "offer": "5% + 3% OFF",
+      "img": "/assets/images/d4-front.webp",
+      "accent": "#507628",
+      "ingredients": "Curd",
+      "aplus": {
+        "headline": "Why Amrit Dahi works in real kitchens",
+        "points": [
+          "Smooth, thick texture",
+          "Works for raita, curd rice and marinades",
+          "A refrigerator essential",
+          "Pack size: 500 g • Designed for practical home use"
+        ],
+        "usageTitle": "How to use",
+        "usageCopy": [
+          "Serve with meals",
+          "Use in raita and marinades",
+          "Whisk for lassi or smoothies"
+        ],
+        "careTitle": "Storage & care",
+        "careCopy": [
+          "Keep refrigerated and use a clean spoon every time.",
+          "Always reseal carefully and use clean utensils where applicable."
+        ],
+        "fitTitle": "Best fit",
+        "fitCopy": [
+          "Ideal for: Thick & creamy curd",
+          "See the pack size and serving suggestions in the product guide.",
+          "Use the pack size to choose the right fit for your home."
+        ]
+      },
+      "backImg": "/assets/images/d4-back.webp",
+      "infoImg": "/assets/images/d4-info.webp",
+      "stock": 32,
+      "active": true
+    },
+    {
+      "id": "d5",
+      "name": "Paneer",
+      "cat": "Fresh Dairy",
+      "size": "500 g",
+      "mrp": 459,
+      "price": 399,
+      "coupon": "FRESH5",
+      "rating": 4.8,
+      "reviews": 731,
+      "tag": "Fresh & Soft",
+      "subtitle": "Soft paneer cubes for family cooking",
+      "desc": "Soft, kitchen-friendly paneer for curries, wraps and snacks.",
+      "why": [
+        "Tender texture",
+        "High-use staple for home cooking",
+        "Easy to cube, grill or sauté"
+      ],
+      "usage": [
+        "For paneer curries and bhurji",
+        "Skewer for tikkas",
+        "Crumble into wraps or rolls"
+      ],
+      "store": "Refrigerate and consume within the recommended shelf window after opening.",
+      "inside": "Paneer",
+      "offer": "5% + 3% OFF",
+      "img": "/assets/images/d5-front.webp",
+      "accent": "#4c6b1f",
+      "ingredients": "Paneer",
+      "aplus": {
+        "headline": "Why Amrit Paneer works in real kitchens",
+        "points": [
+          "Tender texture",
+          "High-use staple for home cooking",
+          "Easy to cube, grill or sauté",
+          "Pack size: 500 g • Designed for practical home use"
+        ],
+        "usageTitle": "How to use",
+        "usageCopy": [
+          "For paneer curries and bhurji",
+          "Skewer for tikkas",
+          "Crumble into wraps or rolls"
+        ],
+        "careTitle": "Storage & care",
+        "careCopy": [
+          "Refrigerate and consume within the recommended shelf window after opening.",
+          "Always reseal carefully and use clean utensils where applicable."
+        ],
+        "fitTitle": "Best fit",
+        "fitCopy": [
+          "Ideal for: Soft paneer cubes for family cooking",
+          "See the pack size and serving suggestions in the product guide.",
+          "Use the pack size to choose the right fit for your home."
+        ]
+      },
+      "backImg": "/assets/images/d5-back.webp",
+      "infoImg": "/assets/images/d5-info.webp",
+      "stock": 32,
+      "active": true
+    },
+    {
+      "id": "d6",
+      "name": "Makkhan",
+      "cat": "Butter & Cream",
+      "size": "250 g",
+      "mrp": 379,
+      "price": 329,
+      "coupon": "FRESH5",
+      "rating": 4.7,
+      "reviews": 542,
+      "tag": "Breakfast Favourite",
+      "subtitle": "Fresh white butter",
+      "desc": "Fresh white butter with a nostalgic home-style feel.",
+      "why": [
+        "Creamy traditional texture",
+        "Perfect for breakfast and parathas",
+        "Adds comfort and richness"
+      ],
+      "usage": [
+        "Spread on toast",
+        "Serve over hot parathas",
+        "Melt into vegetables or dal"
+      ],
+      "store": "Keep refrigerated and close lid tightly after use.",
+      "inside": "White butter",
+      "offer": "5% + 3% OFF",
+      "img": "/assets/images/d6-front.webp",
+      "accent": "#55753a",
+      "ingredients": "White butter",
+      "aplus": {
+        "headline": "Why Amrit Makkhan works in real kitchens",
+        "points": [
+          "Creamy traditional texture",
+          "Perfect for breakfast and parathas",
+          "Adds comfort and richness",
+          "Pack size: 250 g • Designed for practical home use"
+        ],
+        "usageTitle": "How to use",
+        "usageCopy": [
+          "Spread on toast",
+          "Serve over hot parathas",
+          "Melt into vegetables or dal"
+        ],
+        "careTitle": "Storage & care",
+        "careCopy": [
+          "Keep refrigerated and close lid tightly after use.",
+          "Always reseal carefully and use clean utensils where applicable."
+        ],
+        "fitTitle": "Best fit",
+        "fitCopy": [
+          "Ideal for: Fresh white butter",
+          "See the pack size and serving suggestions in the product guide.",
+          "Use the pack size to choose the right fit for your home."
+        ]
+      },
+      "backImg": "/assets/images/d6-back.webp",
+      "infoImg": "/assets/images/d6-info.webp",
+      "stock": 32,
+      "active": true
+    },
+    {
+      "id": "d7",
+      "name": "Shuddh Cow Ghee (For Pooja)",
+      "cat": "Ritual",
+      "size": "250 ml",
+      "mrp": 449,
+      "price": 399,
+      "coupon": "POOJA10",
+      "rating": 4.9,
+      "reviews": 287,
+      "tag": "Ritual Use",
+      "subtitle": "Traditional ghee for devotional rituals",
+      "desc": "A ritual-use ghee presented for pooja, diya and havan use.",
+      "why": [
+        "Dedicated ritual SKU",
+        "Easy-to-use jar",
+        "Designed for devotional occasions"
+      ],
+      "usage": [
+        "Light diyas",
+        "Use during pooja rituals",
+        "For sacred and festive use"
+      ],
+      "store": "Store clean and dry; keep the jar tightly closed.",
+      "inside": "Cow ghee",
+      "offer": "10% + 3% OFF",
+      "img": "/assets/images/d7-front.webp",
+      "accent": "#9b2c3f",
+      "ingredients": "Pure ghee",
+      "aplus": {
+        "headline": "Why Amrit Shuddh Cow Ghee (For Pooja) works in real kitchens",
+        "points": [
+          "Dedicated ritual SKU",
+          "Easy-to-use jar",
+          "Designed for devotional occasions",
+          "Pack size: 250 ml • Designed for practical home use"
+        ],
+        "usageTitle": "How to use",
+        "usageCopy": [
+          "Light diyas",
+          "Use during pooja rituals",
+          "For sacred and festive use"
+        ],
+        "careTitle": "Storage & care",
+        "careCopy": [
+          "Store clean and dry; keep the jar tightly closed.",
+          "Always reseal carefully and use clean utensils where applicable."
+        ],
+        "fitTitle": "Best fit",
+        "fitCopy": [
+          "Ideal for: Traditional ghee for devotional rituals",
+          "See the pack size and serving suggestions in the product guide.",
+          "Use the pack size to choose the right fit for your home."
+        ]
+      },
+      "backImg": "/assets/images/d7-back.webp",
+      "infoImg": "/assets/images/d7-info.webp",
+      "stock": 32,
+      "active": true
+    },
+    {
+      "id": "d8",
+      "name": "Malai",
+      "cat": "Butter & Cream",
+      "size": "250 g",
+      "mrp": 249,
+      "price": 219,
+      "coupon": "FRESH5",
+      "rating": 4.7,
+      "reviews": 322,
+      "tag": "Rich Texture",
+      "subtitle": "Fresh cream",
+      "desc": "Fresh cream with a rich texture for desserts and gravies.",
+      "why": [
+        "Rich and silky",
+        "Good for desserts and creamy cooking",
+        "A kitchen upgrade ingredient"
+      ],
+      "usage": [
+        "Whisk into sauces or gravies",
+        "Top desserts and beverages",
+        "Use in creamy preparations"
+      ],
+      "store": "Refrigerate and consume fresh.",
+      "inside": "Fresh cream",
+      "offer": "5% + 3% OFF",
+      "img": "/assets/images/d8-front.webp",
+      "accent": "#1d60a4",
+      "ingredients": "Fresh cream",
+      "aplus": {
+        "headline": "Why Amrit Malai works in real kitchens",
+        "points": [
+          "Rich and silky",
+          "Good for desserts and creamy cooking",
+          "A kitchen upgrade ingredient",
+          "Pack size: 250 g • Designed for practical home use"
+        ],
+        "usageTitle": "How to use",
+        "usageCopy": [
+          "Whisk into sauces or gravies",
+          "Top desserts and beverages",
+          "Use in creamy preparations"
+        ],
+        "careTitle": "Storage & care",
+        "careCopy": [
+          "Refrigerate and consume fresh.",
+          "Always reseal carefully and use clean utensils where applicable."
+        ],
+        "fitTitle": "Best fit",
+        "fitCopy": [
+          "Ideal for: Fresh cream",
+          "See the pack size and serving suggestions in the product guide.",
+          "Use the pack size to choose the right fit for your home."
+        ]
+      },
+      "backImg": "/assets/images/d8-back.webp",
+      "infoImg": "/assets/images/d8-info.webp",
+      "stock": 32,
+      "active": true
+    },
+    {
+      "id": "d9",
+      "name": "White Butter",
+      "cat": "Butter & Cream",
+      "size": "500 g",
+      "mrp": 649,
+      "price": 549,
+      "coupon": "FRESH5",
+      "rating": 4.8,
+      "reviews": 406,
+      "tag": "Unsalted",
+      "subtitle": "Unsalted white butter",
+      "desc": "Mild, versatile butter for home kitchens and the breakfast table.",
+      "why": [
+        "Creamy and clean-tasting",
+        "Works across cooking and baking",
+        "Suitable for savoury and sweet use"
+      ],
+      "usage": [
+        "Spread or cook with it",
+        "Use for baking or sautéing",
+        "Finish hot dishes"
+      ],
+      "store": "Refrigerate after purchase and reseal carefully.",
+      "inside": "Unsalted butter",
+      "offer": "5% + 3% OFF",
+      "img": "/assets/images/d9-front.webp",
+      "accent": "#29539b",
+      "ingredients": "Unsalted white butter",
+      "aplus": {
+        "headline": "Why Amrit White Butter works in real kitchens",
+        "points": [
+          "Creamy and clean-tasting",
+          "Works across cooking and baking",
+          "Suitable for savoury and sweet use",
+          "Pack size: 500 g • Designed for practical home use"
+        ],
+        "usageTitle": "How to use",
+        "usageCopy": [
+          "Spread or cook with it",
+          "Use for baking or sautéing",
+          "Finish hot dishes"
+        ],
+        "careTitle": "Storage & care",
+        "careCopy": [
+          "Refrigerate after purchase and reseal carefully.",
+          "Always reseal carefully and use clean utensils where applicable."
+        ],
+        "fitTitle": "Best fit",
+        "fitCopy": [
+          "Ideal for: Unsalted white butter",
+          "See the pack size and serving suggestions in the product guide.",
+          "Use the pack size to choose the right fit for your home."
+        ]
+      },
+      "backImg": "/assets/images/d9-back.webp",
+      "infoImg": "/assets/images/d9-info.webp",
+      "stock": 32,
+      "active": true
+    },
+    {
+      "id": "d10",
+      "name": "Milk",
+      "cat": "Fresh Dairy",
+      "size": "1 L",
+      "mrp": 119,
+      "price": 109,
+      "coupon": "FRESH5",
+      "rating": 4.8,
+      "reviews": 1143,
+      "tag": "Daily Staple",
+      "subtitle": "Farm fresh full cream milk",
+      "desc": "A household staple for tea, coffee, breakfast and daily drinking.",
+      "why": [
+        "Useful across the day",
+        "Easy repeat purchase item",
+        "Good for beverages, cereal and shakes"
+      ],
+      "usage": [
+        "Tea and coffee",
+        "Breakfast cereal or oats",
+        "Milkshakes and daily drinking"
+      ],
+      "store": "Keep refrigerated and consume as fresh dairy.",
+      "inside": "Full cream milk",
+      "offer": "5% + 3% OFF",
+      "img": "/assets/images/d10-front.webp",
+      "accent": "#2a65b3",
+      "ingredients": "Full cream milk",
+      "aplus": {
+        "headline": "Why Amrit Milk works in real kitchens",
+        "points": [
+          "Useful across the day",
+          "Easy repeat purchase item",
+          "Good for beverages, cereal and shakes",
+          "Pack size: 1 L • Designed for practical home use"
+        ],
+        "usageTitle": "How to use",
+        "usageCopy": [
+          "Tea and coffee",
+          "Breakfast cereal or oats",
+          "Milkshakes and daily drinking"
+        ],
+        "careTitle": "Storage & care",
+        "careCopy": [
+          "Keep refrigerated and consume as fresh dairy.",
+          "Always reseal carefully and use clean utensils where applicable."
+        ],
+        "fitTitle": "Best fit",
+        "fitCopy": [
+          "Ideal for: Farm fresh full cream milk",
+          "See the pack size and serving suggestions in the product guide.",
+          "Use the pack size to choose the right fit for your home."
+        ]
+      },
+      "backImg": "/assets/images/d10-back.webp",
+      "infoImg": "/assets/images/d10-info.webp",
+      "stock": 32,
+      "active": true
+    }
+  ],
+  "b2b": [
+    {
+      "id": "b0",
+      "name": "Sieved Vermicompost",
+      "cat": "Farm Inputs",
+      "use": "Mix with soil or growing media as directed by the supplier.",
+      "buyer": "Nurseries, farms and garden centres",
+      "img": "/assets/images/b0-front.webp",
+      "moq": "On request",
+      "packs": "25 kg",
+      "benefits": [
+        "Soil conditioner",
+        "Mix with soil or growing media as directed by the supplier.",
+        "Keep dry and covered."
+      ],
+      "aplus": {
+        "headline": "Sieved Vermicompost",
+        "points": [
+          "Soil conditioner",
+          "Mix with soil or growing media as directed by the supplier.",
+          "Nurseries, farms and garden centres"
+        ],
+        "usageTitle": "Commercial use",
+        "usageCopy": [
+          "Mix with soil or growing media as directed by the supplier."
+        ],
+        "careTitle": "Storage & specification",
+        "careCopy": [
+          "Keep dry and covered.",
+          "Request approved technical data and batch specifications before ordering."
+        ],
+        "fitTitle": "Who it is for",
+        "fitCopy": [
+          "Nurseries, farms and garden centres",
+          "Bulk pricing and minimum order quantity available on request."
+        ]
+      },
+      "pack_reference": "25 kg",
+      "accent": "#506b31",
+      "subtitle": "Soil conditioner",
+      "store": "Keep dry and covered.",
+      "backImg": "/assets/images/b0-back.webp",
+      "infoImg": "/assets/images/b0-info.webp",
+      "active": true
+    },
+    {
+      "id": "b1",
+      "name": "PROM Organic Manure",
+      "cat": "Farm Inputs",
+      "use": "Use according to soil test and approved application directions.",
+      "buyer": "Farms and agricultural distributors",
+      "img": "/assets/images/b1-front.webp",
+      "moq": "On request",
+      "packs": "50 kg",
+      "benefits": [
+        "Phosphate-rich organic manure",
+        "Use according to soil test and approved application directions.",
+        "Store in a dry, covered area."
+      ],
+      "aplus": {
+        "headline": "PROM Organic Manure",
+        "points": [
+          "Phosphate-rich organic manure",
+          "Use according to soil test and approved application directions.",
+          "Farms and agricultural distributors"
+        ],
+        "usageTitle": "Commercial use",
+        "usageCopy": [
+          "Use according to soil test and approved application directions."
+        ],
+        "careTitle": "Storage & specification",
+        "careCopy": [
+          "Store in a dry, covered area.",
+          "Request approved technical data and batch specifications before ordering."
+        ],
+        "fitTitle": "Who it is for",
+        "fitCopy": [
+          "Farms and agricultural distributors",
+          "Bulk pricing and minimum order quantity available on request."
+        ]
+      },
+      "pack_reference": "50 kg",
+      "accent": "#943e2b",
+      "subtitle": "Phosphate-rich organic manure",
+      "store": "Store in a dry, covered area.",
+      "backImg": "/assets/images/b1-back.webp",
+      "infoImg": "/assets/images/b1-info.webp",
+      "active": true
+    },
+    {
+      "id": "b2",
+      "name": "Dewatered Cow Dung Fiber",
+      "cat": "Utility",
+      "use": "Use as an input in suitable compost or material-processing operations.",
+      "buyer": "Compost processors and material buyers",
+      "img": "/assets/images/b2-front.webp",
+      "moq": "On request",
+      "packs": "50 kg",
+      "benefits": [
+        "Processed cow dung fiber",
+        "Use as an input in suitable compost or material-processing operations.",
+        "Keep dry and ventilated."
+      ],
+      "aplus": {
+        "headline": "Dewatered Cow Dung Fiber",
+        "points": [
+          "Processed cow dung fiber",
+          "Use as an input in suitable compost or material-processing operations.",
+          "Compost processors and material buyers"
+        ],
+        "usageTitle": "Commercial use",
+        "usageCopy": [
+          "Use as an input in suitable compost or material-processing operations."
+        ],
+        "careTitle": "Storage & specification",
+        "careCopy": [
+          "Keep dry and ventilated.",
+          "Request approved technical data and batch specifications before ordering."
+        ],
+        "fitTitle": "Who it is for",
+        "fitCopy": [
+          "Compost processors and material buyers",
+          "Bulk pricing and minimum order quantity available on request."
+        ]
+      },
+      "pack_reference": "50 kg",
+      "accent": "#b17b24",
+      "subtitle": "Processed cow dung fiber",
+      "store": "Keep dry and ventilated.",
+      "backImg": "/assets/images/b2-back.webp",
+      "infoImg": "/assets/images/b2-info.webp",
+      "active": true
+    },
+    {
+      "id": "b3",
+      "name": "Panchagavya Concentrate",
+      "cat": "Farm Inputs",
+      "use": "Dilute and apply only according to the approved directions.",
+      "buyer": "Natural-farming growers and dealers",
+      "img": "/assets/images/b3-front.webp",
+      "moq": "On request",
+      "packs": "50 L",
+      "benefits": [
+        "Agricultural concentrate",
+        "Dilute and apply only according to the approved directions.",
+        "Keep sealed; follow the supplier’s storage instructions."
+      ],
+      "aplus": {
+        "headline": "Panchagavya Concentrate",
+        "points": [
+          "Agricultural concentrate",
+          "Dilute and apply only according to the approved directions.",
+          "Natural-farming growers and dealers"
+        ],
+        "usageTitle": "Commercial use",
+        "usageCopy": [
+          "Dilute and apply only according to the approved directions."
+        ],
+        "careTitle": "Storage & specification",
+        "careCopy": [
+          "Keep sealed; follow the supplier’s storage instructions.",
+          "Request approved technical data and batch specifications before ordering."
+        ],
+        "fitTitle": "Who it is for",
+        "fitCopy": [
+          "Natural-farming growers and dealers",
+          "Bulk pricing and minimum order quantity available on request."
+        ]
+      },
+      "pack_reference": "50 L",
+      "accent": "#286044",
+      "subtitle": "Agricultural concentrate",
+      "store": "Keep sealed; follow the supplier’s storage instructions.",
+      "backImg": "/assets/images/b3-back.webp",
+      "infoImg": "/assets/images/b3-info.webp",
+      "active": true
+    },
+    {
+      "id": "b4",
+      "name": "Jeevamrit Concentrate",
+      "cat": "Farm Inputs",
+      "use": "Use in farm routines according to approved dilution and application instructions.",
+      "buyer": "Farms and agricultural suppliers",
+      "img": "/assets/images/b4-front.webp",
+      "moq": "On request",
+      "packs": "50 L",
+      "benefits": [
+        "Agricultural concentrate",
+        "Use in farm routines according to approved dilution and application instructions.",
+        "Keep sealed and follow supplier instructions."
+      ],
+      "aplus": {
+        "headline": "Jeevamrit Concentrate",
+        "points": [
+          "Agricultural concentrate",
+          "Use in farm routines according to approved dilution and application instructions.",
+          "Farms and agricultural suppliers"
+        ],
+        "usageTitle": "Commercial use",
+        "usageCopy": [
+          "Use in farm routines according to approved dilution and application instructions."
+        ],
+        "careTitle": "Storage & specification",
+        "careCopy": [
+          "Keep sealed and follow supplier instructions.",
+          "Request approved technical data and batch specifications before ordering."
+        ],
+        "fitTitle": "Who it is for",
+        "fitCopy": [
+          "Farms and agricultural suppliers",
+          "Bulk pricing and minimum order quantity available on request."
+        ]
+      },
+      "pack_reference": "50 L",
+      "accent": "#24538d",
+      "subtitle": "Agricultural concentrate",
+      "store": "Keep sealed and follow supplier instructions.",
+      "backImg": "/assets/images/b4-back.webp",
+      "infoImg": "/assets/images/b4-info.webp",
+      "active": true
+    },
+    {
+      "id": "b5",
+      "name": "Biodegradable Nursery Pots",
+      "cat": "Utility",
+      "use": "Fill with growing medium; confirm planting and watering requirements with supplier.",
+      "buyer": "Nurseries and garden centres",
+      "img": "/assets/images/b5-front.webp",
+      "moq": "On request",
+      "packs": "100 pcs",
+      "benefits": [
+        "Cow-based nursery pots",
+        "Fill with growing medium; confirm planting and watering requirements with supplier.",
+        "Keep dry before use."
+      ],
+      "aplus": {
+        "headline": "Biodegradable Nursery Pots",
+        "points": [
+          "Cow-based nursery pots",
+          "Fill with growing medium; confirm planting and watering requirements with supplier.",
+          "Nurseries and garden centres"
+        ],
+        "usageTitle": "Commercial use",
+        "usageCopy": [
+          "Fill with growing medium; confirm planting and watering requirements with supplier."
+        ],
+        "careTitle": "Storage & specification",
+        "careCopy": [
+          "Keep dry before use.",
+          "Request approved technical data and batch specifications before ordering."
+        ],
+        "fitTitle": "Who it is for",
+        "fitCopy": [
+          "Nurseries and garden centres",
+          "Bulk pricing and minimum order quantity available on request."
+        ]
+      },
+      "pack_reference": "100 pcs",
+      "accent": "#87653c",
+      "subtitle": "Cow-based nursery pots",
+      "store": "Keep dry before use.",
+      "backImg": "/assets/images/b5-back.webp",
+      "infoImg": "/assets/images/b5-info.webp",
+      "active": true
+    },
+    {
+      "id": "b6",
+      "name": "Compressed Cow Dung Logs",
+      "cat": "Utility",
+      "use": "For suitable fuel or ritual use; burn only in a ventilated, safe setting.",
+      "buyer": "Utility and ritual retailers",
+      "img": "/assets/images/b6-front.webp",
+      "moq": "On request",
+      "packs": "Bundle / confirm count",
+      "benefits": [
+        "Compressed cow dung logs",
+        "For suitable fuel or ritual use; burn only in a ventilated, safe setting.",
+        "Store dry, away from ignition sources."
+      ],
+      "aplus": {
+        "headline": "Compressed Cow Dung Logs",
+        "points": [
+          "Compressed cow dung logs",
+          "For suitable fuel or ritual use; burn only in a ventilated, safe setting.",
+          "Utility and ritual retailers"
+        ],
+        "usageTitle": "Commercial use",
+        "usageCopy": [
+          "For suitable fuel or ritual use; burn only in a ventilated, safe setting."
+        ],
+        "careTitle": "Storage & specification",
+        "careCopy": [
+          "Store dry, away from ignition sources.",
+          "Request approved technical data and batch specifications before ordering."
+        ],
+        "fitTitle": "Who it is for",
+        "fitCopy": [
+          "Utility and ritual retailers",
+          "Bulk pricing and minimum order quantity available on request."
+        ]
+      },
+      "pack_reference": "Bundle / confirm count",
+      "accent": "#864828",
+      "subtitle": "Compressed cow dung logs",
+      "store": "Store dry, away from ignition sources.",
+      "backImg": "/assets/images/b6-back.webp",
+      "infoImg": "/assets/images/b6-info.webp",
+      "active": true
+    },
+    {
+      "id": "b7",
+      "name": "Dhoop Pre-Mix",
+      "cat": "Ritual & Utility",
+      "use": "For further processing into incense products; follow approved formulation.",
+      "buyer": "Incense manufacturers",
+      "img": "/assets/images/b7-front.webp",
+      "moq": "On request",
+      "packs": "25 kg",
+      "benefits": [
+        "Cow dung-based dhoop premix",
+        "For further processing into incense products; follow approved formulation.",
+        "Keep dry and sealed."
+      ],
+      "aplus": {
+        "headline": "Dhoop Pre-Mix",
+        "points": [
+          "Cow dung-based dhoop premix",
+          "For further processing into incense products; follow approved formulation.",
+          "Incense manufacturers"
+        ],
+        "usageTitle": "Commercial use",
+        "usageCopy": [
+          "For further processing into incense products; follow approved formulation."
+        ],
+        "careTitle": "Storage & specification",
+        "careCopy": [
+          "Keep dry and sealed.",
+          "Request approved technical data and batch specifications before ordering."
+        ],
+        "fitTitle": "Who it is for",
+        "fitCopy": [
+          "Incense manufacturers",
+          "Bulk pricing and minimum order quantity available on request."
+        ]
+      },
+      "pack_reference": "25 kg",
+      "accent": "#9e6b31",
+      "subtitle": "Cow dung-based dhoop premix",
+      "store": "Keep dry and sealed.",
+      "backImg": "/assets/images/b7-back.webp",
+      "infoImg": "/assets/images/b7-info.webp",
+      "active": true
+    },
+    {
+      "id": "b8",
+      "name": "Raw Havan Cups",
+      "cat": "Ritual",
+      "use": "Use on a heat-resistant surface; supervise while burning.",
+      "buyer": "Pooja retailers and wholesalers",
+      "img": "/assets/images/b8-front.webp",
+      "moq": "On request",
+      "packs": "500 pcs",
+      "benefits": [
+        "Cow dung-based ritual cups",
+        "Use on a heat-resistant surface; supervise while burning.",
+        "Keep dry and away from ignition sources."
+      ],
+      "aplus": {
+        "headline": "Raw Havan Cups",
+        "points": [
+          "Cow dung-based ritual cups",
+          "Use on a heat-resistant surface; supervise while burning.",
+          "Pooja retailers and wholesalers"
+        ],
+        "usageTitle": "Commercial use",
+        "usageCopy": [
+          "Use on a heat-resistant surface; supervise while burning."
+        ],
+        "careTitle": "Storage & specification",
+        "careCopy": [
+          "Keep dry and away from ignition sources.",
+          "Request approved technical data and batch specifications before ordering."
+        ],
+        "fitTitle": "Who it is for",
+        "fitCopy": [
+          "Pooja retailers and wholesalers",
+          "Bulk pricing and minimum order quantity available on request."
+        ]
+      },
+      "pack_reference": "500 pcs",
+      "accent": "#9c7036",
+      "subtitle": "Cow dung-based ritual cups",
+      "store": "Keep dry and away from ignition sources.",
+      "backImg": "/assets/images/b8-back.webp",
+      "infoImg": "/assets/images/b8-info.webp",
+      "active": true
+    },
+    {
+      "id": "b9",
+      "name": "Gomutra Ark",
+      "cat": "Cow-Based Products",
+      "use": "Commercial use only as approved by the manufacturer; no medical or ingestion claims.",
+      "buyer": "Commercial buyers",
+      "img": "/assets/images/b9-front.webp",
+      "moq": "On request",
+      "packs": "5 L",
+      "benefits": [
+        "Cow-derived liquid product",
+        "Commercial use only as approved by the manufacturer; no medical or ingestion claims.",
+        "Keep sealed; follow the approved label."
+      ],
+      "aplus": {
+        "headline": "Gomutra Ark",
+        "points": [
+          "Cow-derived liquid product",
+          "Commercial use only as approved by the manufacturer; no medical or ingestion claims.",
+          "Commercial buyers"
+        ],
+        "usageTitle": "Commercial use",
+        "usageCopy": [
+          "Commercial use only as approved by the manufacturer; no medical or ingestion claims."
+        ],
+        "careTitle": "Storage & specification",
+        "careCopy": [
+          "Keep sealed; follow the approved label.",
+          "Request approved technical data and batch specifications before ordering."
+        ],
+        "fitTitle": "Who it is for",
+        "fitCopy": [
+          "Commercial buyers",
+          "Bulk pricing and minimum order quantity available on request."
+        ]
+      },
+      "pack_reference": "5 L",
+      "accent": "#aa682b",
+      "subtitle": "Cow-derived liquid product",
+      "store": "Keep sealed; follow the approved label.",
+      "backImg": "/assets/images/b9-back.webp",
+      "infoImg": "/assets/images/b9-info.webp",
+      "active": true
+    }
+  ],
+  "coupons": [
+    {
+      "code": "PURE15",
+      "type": "percent",
+      "value": 15,
+      "minOrder": 0,
+      "label": "15% off on Ghee & Store",
+      "active": true,
+      "usageCount": 0
+    },
+    {
+      "code": "FRESH5",
+      "type": "percent",
+      "value": 5,
+      "minOrder": 0,
+      "label": "5% off on Fresh Dairy",
+      "active": true,
+      "usageCount": 0
+    },
+    {
+      "code": "POOJA10",
+      "type": "percent",
+      "value": 10,
+      "minOrder": 0,
+      "label": "10% off on Ritual Ghee",
+      "active": true,
+      "usageCount": 0
+    },
+    {
+      "code": "PREPAID3",
+      "type": "percent",
+      "value": 3,
+      "minOrder": 0,
+      "label": "3% prepaid bonus",
+      "active": true,
+      "usageCount": 0
+    }
+  ],
+  "settings": {
+    "storeName": "Amrit",
+    "tagline": "FARM-FRESH DAIRY",
+    "announcement": "Farm-fresh dairy · Retail & wholesale · Free shipping above ₹999",
+    "prepaidDiscountPct": 3,
+    "freeShippingThreshold": 999,
+    "shippingFee": 60,
+    "codEnabled": true,
+    "supportPhone": "+91 98765 43210",
+    "supportEmail": "care@amritdairy.example"
+  }
+}

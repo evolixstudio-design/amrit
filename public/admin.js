@@ -110,6 +110,7 @@
     }
     return `<div class="saas-root"><div class="sa-auth-page"><div class="sa-auth-card">
       <div class="sa-logo" style="margin-bottom:14px"><span class="sa-logo-mark">A</span><span>Amrit Commerce · Control Centre</span></div>
+      ${app().state?.staticPreview ? `<div style="margin-bottom:12px;padding:10px 12px;border-radius:8px;background:#fef3c7;border:1px solid #f59e0b;color:#78350f;font-size:12px"><b>Backend API Unavailable:</b> Admin authentication and SQLite management require hosting <code>server.js</code> on Node.js (&ge;22.5) and enabling the <code>/api/*</code> proxy in <code>netlify.toml</code>.</div>` : ''}
       <h1 style="font-size:20px;margin:0 0 4px">Sign in</h1>
       <p style="color:#64748b;font-size:13px;margin-bottom:16px">Authorized staff access only.</p>
       <form style="display:grid;gap:12px" onsubmit="event.preventDefault(); window.saLoginSubmit();">

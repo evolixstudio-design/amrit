@@ -152,6 +152,7 @@ function updateBadges() {
 async function refreshStore() {
   try {
     const data = await api('/api/store');
+    state.staticPreview = false;
     state.products = data.products || [];
     state.b2b = data.b2b || [];
     state.coupons = data.coupons || {};
@@ -160,18 +161,64 @@ async function refreshStore() {
     state.deliveryMethods = data.deliveryMethods || [];
     state.intelligence = data.intelligence || { frequentlyPurchasedIds: [], boughtTogether: {} };
     state.reviewsByProduct = data.reviewsByProduct || {};
-
-    for (const pid of Object.keys(state.cart)) {
-      const p = state.products.find(x => x.id === pid);
-      if (!p || Number(p.stock || 0) <= 0) delete state.cart[pid];
-      else if (state.cart[pid] > p.stock) state.cart[pid] = p.stock;
-    }
-
-    applyBusinessProfile();
-    injectMarketingPixels();
   } catch (err) {
-    console.warn('Store load error:', err);
+    console.warn('API /api/store unavailable, loading static catalog fallback:', err.message);
+    try {
+      const r = await fetch('/seed-catalog.json');
+      if (r.ok) {
+        const seed = await r.json();
+        state.staticPreview = true;
+        state.products = (seed.products || []).map(p => ({
+          ...p,
+          stock: p.stock ?? 25,
+          featured: p.featured ?? p.id === 'd0',
+          backImg: p.backImg || (p.img || '').replace('-front', '-back'),
+          infoImg: p.infoImg || (p.img || '').replace('-front', '-info')
+        }));
+        state.b2b = (seed.b2b || []).map(b => ({
+          ...b,
+          backImg: b.backImg || (b.img || '').replace('-front', '-back'),
+          infoImg: b.infoImg || (b.img || '').replace('-front', '-info')
+        }));
+        state.coupons = Object.fromEntries((seed.coupons || []).map(c => [c.code, c]));
+        state.settings = {
+          brandName: 'Amrit',
+          businessName: 'Amrit Dairy & Agro Products',
+          tagline: 'FARM-FRESH DAIRY',
+          registeredAddress: 'Plot 14, Sardar Dairy Estate, SG Highway, Ahmedabad, Gujarat 380015',
+          supportPhone: '+91 79 4000 1122',
+          supportEmail: 'care@amritdairy.com',
+          operatingHours: 'Mon–Sat, 7:00 AM – 8:00 PM IST',
+          prepaidDiscountPct: 3,
+          freeShippingThreshold: 999,
+          defaultLocalShippingFee: 60,
+          codEnabled: true,
+          ...(seed.settings || {})
+        };
+        state.cms = {
+          announcement: seed.settings?.announcement || 'Farm-fresh dairy · Retail & wholesale · Cold-chain local delivery',
+          hero: {
+            eyebrow: 'Amrit · Farm-Fresh Dairy',
+            headline: 'Everyday dairy, made for the way we cook.',
+            subheadline: 'Bilona-inspired Gir Cow Ghee, fresh farm milk, soft paneer and cultured dairy crafted for daily Indian kitchens.',
+            primaryCta: 'Shop the range',
+            heroImage: '/assets/images/hero.webp'
+          }
+        };
+      }
+    } catch (e2) {
+      console.warn('Static catalog fallback error:', e2);
+    }
   }
+
+  for (const pid of Object.keys(state.cart)) {
+    const p = state.products.find(x => x.id === pid);
+    if (!p || Number(p.stock || 0) <= 0) delete state.cart[pid];
+    else if (state.cart[pid] > p.stock) state.cart[pid] = p.stock;
+  }
+
+  applyBusinessProfile();
+  injectMarketingPixels();
   state.loaded = true;
 }
 
@@ -1006,6 +1053,16 @@ function closeCart() {
 
 async function fetchServerCheckoutQuote() {
   if (!countCart()) { state.checkoutQuote = null; return null; }
+  if (state.staticPreview) {
+    state.checkoutQuote = {
+      ...computeLocalQuote(state.paymentMethod),
+      eligibleDeliveryMethods: [],
+      selectedDeliveryMethod: null,
+      handlingCharge: 0,
+      serviceabilityError: ''
+    };
+    return state.checkoutQuote;
+  }
   try {
     const q = await api('/api/cart/quote', {
       method: 'POST',
@@ -1025,7 +1082,14 @@ async function fetchServerCheckoutQuote() {
     }
     return q;
   } catch {
-    return null;
+    state.checkoutQuote = {
+      ...computeLocalQuote(state.paymentMethod),
+      eligibleDeliveryMethods: [],
+      selectedDeliveryMethod: null,
+      handlingCharge: 0,
+      serviceabilityError: ''
+    };
+    return state.checkoutQuote;
   }
 }
 
@@ -1104,6 +1168,7 @@ function checkoutPage() {
     <div class="wrap checkout-grid">
       <form class="form-card" onsubmit="event.preventDefault(); placeOrder();">
         <h2 class="serif" style="font-size:28px">Delivery &amp; Payment</h2>
+        ${state.staticPreview ? `<div style="margin-top:12px;padding:10px 12px;border-radius:8px;background:#fef3c7;border:1px solid #f59e0b;color:#78350f;font-size:12.5px"><b>Static CDN Preview Mode:</b> Live SQLite checkout and Cashfree verification require running <code>server.js</code> on a Node.js (&ge;22.5) host and setting the <code>/api/*</code> proxy URL in <code>netlify.toml</code>.</div>` : ''}
         <div class="form-grid" style="margin-top:16px">
           <div class="form-2col">
             <div class="field"><label>Full Name *</label><input id="cName" required value="${esc(savedCust.name || '')}" onchange="trackAbandonedCartField()" /></div>
@@ -1154,8 +1219,8 @@ function checkoutPage() {
             </select>
             <small class="muted" style="display:block;margin-top:4px">${isCashfree ? cfStatus : 'Pay in cash or UPI upon delivery.'}</small>
           </div>
-          <button type="submit" id="placeOrderBtn" class="iconbtn primary" style="width:100%" ${blocked ? 'disabled' : ''}>
-            ${blocked ? 'Update PIN or Cart to Continue' : isCashfree ? `Pay ${money(q.total)} via Cashfree` : `Place COD Order · ${money(q.total)}`}
+          <button type="submit" id="placeOrderBtn" class="iconbtn primary" style="width:100%" ${blocked || state.staticPreview ? 'disabled' : ''}>
+            ${state.staticPreview ? 'Connect Backend API for Checkout' : blocked ? 'Update PIN or Cart to Continue' : isCashfree ? `Pay ${money(q.total)} via Cashfree` : `Place COD Order · ${money(q.total)}`}
           </button>
         </div>
       </form>

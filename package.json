@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "build": "node --check public/app.js && node --check public/admin.js && node --check public/admin-ops.js && node -e \"console.log('Amrit static assets verified')\"",
+    "build": "node -e \"require('fs').copyFileSync('data/seed.json','public/seed-catalog.json')\" && node --check public/app.js && node --check public/admin.js && node --check public/admin-ops.js && node -e \"console.log('Amrit static assets verified')\"",
     "test": "node test/api.test.js",
     "test:e2e": "node test/e2e.playwright.js"
   },
