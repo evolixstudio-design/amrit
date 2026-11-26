@@ -1,0 +1,60 @@
+# EVOLIX STUDIO — Netlify Deployment Configuration for Amrit Commerce
+# Note: Static storefront & admin UI live in /public.
+# Because the backend uses local SQLite (node:sqlite) and disk media uploads (/uploads),
+# deploy `server.js` on a persistent Node.js host (>=22.5.0) and point the /api/* proxy URL below to it.
+
+[build]
+  publish = "public"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# Security headers matching server.js
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/farm-story.html"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+
+# Uncomment and replace https://api.yourdomain.com with your hosted Node/SQLite backend URL
+# [[redirects]]
+#   from = "/api/*"
+#   to = "https://api.yourdomain.com/api/:splat"
+#   status = 200
+#   force = true
+#
+# [[redirects]]
+#   from = "/uploads/*"
+#   to = "https://api.yourdomain.com/uploads/:splat"
+#   status = 200
+#   force = true
+#
+# [[redirects]]
+#   from = "/sitemap.xml"
+#   to = "https://api.yourdomain.com/sitemap.xml"
+#   status = 200
+#   force = true
+#
+# [[redirects]]
+#   from = "/feeds/*"
+#   to = "https://api.yourdomain.com/feeds/:splat"
+#   status = 200
+#   force = true
+
+# SPA fallback for hash-routed storefront & /#admin
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
