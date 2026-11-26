@@ -1,0 +1,27 @@
+{
+  "name": "amrit-commerce",
+  "version": "2.0.0",
+  "description": "Amrit Farm-Fresh Dairy & Commercial B2B E-Commerce Platform developed by EVOLIX STUDIO",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node test/api.test.js",
+    "test:e2e": "node test/e2e.playwright.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "keywords": [
+    "ecommerce",
+    "dairy",
+    "b2b",
+    "cashfree",
+    "shiprocket",
+    "admin-panel"
+  ],
+  "license": "PROPRIETARY",
+  "devDependencies": {
+    "playwright-core": "^1.59.1"
+  }
+}
