@@ -4,6 +4,7 @@
 # deploy `server.js` on a persistent Node.js host (>=22.5.0) and point the /api/* proxy URL below to it.
 
 [build]
+  command = "npm run build"
   publish = "public"
 
 [build.environment]
