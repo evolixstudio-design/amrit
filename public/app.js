@@ -62,7 +62,16 @@ async function api(url, options = {}) {
   const res = await fetch(url, { ...options, headers, credentials: 'same-origin' });
   const text = await res.text();
   let data = {};
-  try { data = text ? JSON.parse(text) : {}; } catch { data = { raw: text }; }
+  try {
+    data = text ? JSON.parse(text) : {};
+  } catch {
+    if (url.startsWith('/api/')) {
+      const err = new Error('API unavailable (static demo mode)');
+      err.status = res.status || 404;
+      throw err;
+    }
+    data = { raw: text };
+  }
   if (!res.ok) {
     const err = new Error(data.error || `Request failed (${res.status})`);
     err.status = res.status;
@@ -195,6 +204,11 @@ async function refreshStore() {
           codEnabled: true,
           ...(seed.settings || {})
         };
+        state.deliveryMethods = [
+          { id: 'dm_cold_local', name: 'Local Cold-Chain Dairy Delivery', methodType: 'local', coldChainSupported: true, fee: 45, handlingCharge: 0, totalDeliveryFee: 45, freeThreshold: 999, estimatedRange: 'Same-day / Next morning cold-chain', codEligible: true },
+          { id: 'dm_std_ambient', name: 'Standard Pan-India Courier (Ambient)', methodType: 'standard', coldChainSupported: false, fee: 60, handlingCharge: 0, totalDeliveryFee: 60, freeThreshold: 999, estimatedRange: '3-5 business days', codEligible: true },
+          { id: 'dm_pickup', name: 'Amrit Dairy Farm Store Pickup', methodType: 'pickup', coldChainSupported: true, fee: 0, handlingCharge: 0, totalDeliveryFee: 0, freeThreshold: 0, estimatedRange: 'Ready in 2 hours', codEligible: true }
+        ];
         state.cms = {
           announcement: seed.settings?.announcement || 'Farm-fresh dairy · Retail & wholesale · Cold-chain local delivery',
           hero: {
@@ -203,6 +217,20 @@ async function refreshStore() {
             subheadline: 'Bilona-inspired Gir Cow Ghee, fresh farm milk, soft paneer and cultured dairy crafted for daily Indian kitchens.',
             primaryCta: 'Shop the range',
             heroImage: '/assets/images/hero.webp'
+          },
+          brandStory: { heading: 'From calm pasture to daily table.', body: 'Every jar of Bilona ghee and batch of fresh paneer begins with slow soil regeneration, clean fodder, ethical grazing, and gentle cold-chain delivery.' },
+          aboutUs: { heading: 'About Amrit Dairy & Agro Products', body: 'Amrit crafts small-batch bilona ghee, fresh milk, curd, paneer, white butter, and natural farming inputs for households and commercial buyers.' },
+          faqs: [
+            { q: 'Which products ship across India?', a: 'Gir Cow Ghee, Desi Cow Ghee, Buffalo Ghee, and Shuddh Pooja Ghee ship pan-India. Fresh Dairy requires local cold-chain zones.' },
+            { q: 'How can I place a wholesale B2B order?', a: 'Use the B2B Wholesale tab to select commercial pack sizes and submit an instant RFQ.' }
+          ],
+          policies: {
+            shipping: 'Ambient ghee dispatches pan-India within 24 hours. Fresh dairy ships in insulated local cold-chain slots.',
+            returns: 'Chilled or sealed dairy items with transit damage can be reported within 24 hours of delivery for replacement.',
+            cancellation: 'Orders may be cancelled prior to dispatch from your Order History.',
+            refund: 'Approved refunds return to the original payment source within 5-7 business days.',
+            privacy: 'Order contact and delivery information are used solely for fulfilment and customer support.',
+            terms: 'Prices include applicable product packaging charges. Commercial MOQs apply to B2B quotes.'
           }
         };
       }
@@ -970,6 +998,14 @@ function quotePage(id) {
 async function submitLead() {
   const sel = $('#qProduct');
   const productId = sel?.options[sel.selectedIndex]?.dataset?.id || '';
+  if (state.staticPreview) {
+    const refCode = `RFQ${Date.now().toString().slice(-6)}`;
+    const demos = getLocal('demoLeads', []);
+    demos.unshift({ id: `lead_${Date.now()}`, ref_code: refCode, business_name: $('#qBusiness').value.trim(), product_name: sel.value, quantity: $('#qQty').value.trim(), city: $('#qCity').value.trim(), email: $('#qEmail').value.trim(), phone: $('#qPhone').value.trim(), status: 'New', quote_amount: 0, assigned_to: '', follow_up_date: '' });
+    setLocal('demoLeads', demos.slice(0, 20));
+    location.hash = `quote-confirmation/${refCode}`;
+    return;
+  }
   try {
     const res = await api('/api/leads', {
       method: 'POST',
@@ -1054,10 +1090,16 @@ function closeCart() {
 async function fetchServerCheckoutQuote() {
   if (!countCart()) { state.checkoutQuote = null; return null; }
   if (state.staticPreview) {
+    const q = computeLocalQuote(state.paymentMethod);
+    const elig = (state.deliveryMethods || []).filter(m => !q.requiresColdChain || m.coldChainSupported);
+    const sel = elig.find(m => m.id === state.deliveryMethodId) || elig[0] || null;
+    const fee = sel ? (sel.freeThreshold > 0 && q.total >= sel.freeThreshold ? 0 : sel.fee) : q.shippingFee;
     state.checkoutQuote = {
-      ...computeLocalQuote(state.paymentMethod),
-      eligibleDeliveryMethods: [],
-      selectedDeliveryMethod: null,
+      ...q,
+      shippingFee: fee,
+      total: Math.max(0, q.subtotal - q.couponDiscount - q.prepaidDiscount) + fee,
+      eligibleDeliveryMethods: elig.map(m => ({ ...m, totalDeliveryFee: m.freeThreshold > 0 && q.subtotal >= m.freeThreshold ? 0 : m.fee })),
+      selectedDeliveryMethod: sel,
       handlingCharge: 0,
       serviceabilityError: ''
     };
@@ -1096,7 +1138,7 @@ async function fetchServerCheckoutQuote() {
 function selectDeliveryMethod(dmId) {
   state.deliveryMethodId = dmId;
   setLocal('deliveryMethodId', dmId);
-  fetchServerCheckoutQuote().then(() => render(false));
+  fetchServerCheckoutQuote().then(updateCheckoutQuoteUi);
 }
 
 function trackAbandonedCartField() {
@@ -1124,6 +1166,74 @@ function saveCheckoutDraft() {
   };
 }
 
+function renderCheckoutPinWarn(q) {
+  return q.serviceabilityError
+    ? `<div style="padding:10px 12px;border-radius:8px;background:#fdecec;border:1px solid #f2c0bc;color:var(--danger);font-size:13px">${esc(q.serviceabilityError)}</div>`
+    : '';
+}
+
+function renderCheckoutDeliveryBox(q) {
+  const methods = q.eligibleDeliveryMethods || [];
+  const selMethod = q.selectedDeliveryMethod || methods[0] || null;
+  return `<label>Delivery Method ${state.pin ? `(for PIN ${esc(state.pin)})` : ''}</label>
+    <div class="delivery-method-list">
+      ${methods.length ? methods.map(m => `
+        <label class="delivery-method-opt ${selMethod?.id === m.id ? 'active' : ''}">
+          <div style="display:flex;gap:10px;align-items:flex-start">
+            <input type="radio" name="dmChoice" value="${esc(m.id)}" ${selMethod?.id === m.id ? 'checked' : ''} onchange="selectDeliveryMethod('${esc(m.id)}')" />
+            <div>
+              <b>${esc(m.name)}</b>
+              <div class="muted" style="font-size:12px">${esc(m.estimatedRange)} ${m.codEligible ? '· COD eligible' : '· Prepaid only'}</div>
+            </div>
+          </div>
+          <b>${m.totalDeliveryFee === 0 ? 'FREE' : money(m.totalDeliveryFee)}</b>
+        </label>
+      `).join('') : `<div class="muted" style="font-size:13px;padding:8px 0">Enter a valid 6-digit PIN code to view eligible delivery methods.</div>`}
+    </div>`;
+}
+
+function renderCheckoutSummaryRows(q) {
+  const methods = q.eligibleDeliveryMethods || [];
+  const selMethod = q.selectedDeliveryMethod || methods[0] || null;
+  return `<div class="row"><span>Subtotal</span><b>${money(q.subtotal)}</b></div>
+    <div class="row"><span>Coupon discount</span><b>− ${money(q.couponDiscount)}</b></div>
+    <div class="row"><span>Prepaid bonus</span><b>− ${money(q.prepaidDiscount)}</b></div>
+    ${q.taxAmount ? `<div class="row"><span>Taxes</span><b>${money(q.taxAmount)}</b></div>` : ''}
+    <div class="row"><span>Delivery (${esc(selMethod?.name || 'Shipping')})</span><b>${q.shippingFee === 0 ? 'FREE' : money(q.shippingFee)}</b></div>
+    ${q.handlingCharge ? `<div class="row"><span>Handling charge</span><b>${money(q.handlingCharge)}</b></div>` : ''}
+    <div class="row" style="padding-top:8px;border-top:1px solid #e6d9bb;font-size:15.5px"><span><b>Total Payable</b></span><b>${money(q.total)}</b></div>`;
+}
+
+function updateCheckoutQuoteUi() {
+  const q = state.checkoutQuote;
+  if (!q) return;
+  const methods = q.eligibleDeliveryMethods || [];
+  const selMethod = q.selectedDeliveryMethod || methods[0] || null;
+  const codAllowed = (state.settings.codEnabled !== false) && (!selMethod || selMethod.codEligible);
+  const isCashfree = !codAllowed || state.paymentMethod.toLowerCase().includes('prepaid');
+  if (!codAllowed && !state.paymentMethod.toLowerCase().includes('prepaid')) {
+    state.paymentMethod = 'Prepaid (Cashfree)';
+  }
+  const blocked = Boolean(q.serviceabilityError) || (Boolean(state.pin) && methods.length === 0);
+
+  const warnEl = $('#checkoutPinErrBox');
+  if (warnEl) warnEl.innerHTML = renderCheckoutPinWarn(q);
+  const delEl = $('#checkoutDeliveryBox');
+  if (delEl) delEl.innerHTML = renderCheckoutDeliveryBox(q);
+  const sumEl = $('#checkoutSummaryBox');
+  if (sumEl) sumEl.innerHTML = renderCheckoutSummaryRows(q);
+
+  const payEl = $('#cPay');
+  if (payEl) {
+    payEl.innerHTML = `<option value="Prepaid (Cashfree)" ${isCashfree ? 'selected' : ''}>Online Prepaid via Cashfree (${state.settings.prepaidDiscountPct || 3}% Bonus)</option>${codAllowed ? `<option value="Cash on delivery" ${!isCashfree ? 'selected' : ''}>Cash on Delivery</option>` : ''}`;
+  }
+  const btn = $('#placeOrderBtn');
+  if (btn) {
+    btn.disabled = blocked;
+    btn.textContent = blocked ? 'Update PIN or Cart to Continue' : state.staticPreview ? `Place Demo Order · ${money(q.total)}` : isCashfree ? `Pay ${money(q.total)} via Cashfree` : `Place COD Order · ${money(q.total)}`;
+  }
+}
+
 // --- CHECKOUT + CASHFREE + DELIVERY METHODS ---
 function checkoutPage() {
   const localQ = computeLocalQuote(state.paymentMethod);
@@ -1142,8 +1252,7 @@ function checkoutPage() {
     state._fetchingCheckoutQuote = true;
     fetchServerCheckoutQuote().finally(() => {
       state._fetchingCheckoutQuote = false;
-      saveCheckoutDraft();
-      render(false);
+      updateCheckoutQuoteUi();
     });
   }
 
@@ -1184,7 +1293,7 @@ function checkoutPage() {
               </div>
             </div>
           </div>
-          ${q.serviceabilityError ? `<div style="padding:10px 12px;border-radius:8px;background:#fdecec;border:1px solid #f2c0bc;color:var(--danger);font-size:13px">${esc(q.serviceabilityError)}</div>` : ''}
+          <div id="checkoutPinErrBox">${renderCheckoutPinWarn(q)}</div>
           <div class="field"><label>Full Delivery Address *</label><textarea id="cAddr" required>${esc(savedCust.address || '')}</textarea></div>
           <div class="form-2col">
             <div class="field"><label>City</label><input id="cCity" value="${esc(savedCust.city || '')}" /></div>
@@ -1193,34 +1302,18 @@ function checkoutPage() {
             </div>
           </div>
 
-          <div class="field">
-            <label>Delivery Method ${state.pin ? `(for PIN ${esc(state.pin)})` : ''}</label>
-            <div class="delivery-method-list">
-              ${methods.length ? methods.map(m => `
-                <label class="delivery-method-opt ${selMethod?.id === m.id ? 'active' : ''}">
-                  <div style="display:flex;gap:10px;align-items:flex-start">
-                    <input type="radio" name="dmChoice" value="${esc(m.id)}" ${selMethod?.id === m.id ? 'checked' : ''} onchange="selectDeliveryMethod('${esc(m.id)}')" />
-                    <div>
-                      <b>${esc(m.name)}</b>
-                      <div class="muted" style="font-size:12px">${esc(m.estimatedRange)} ${m.codEligible ? '· COD eligible' : '· Prepaid only'}</div>
-                    </div>
-                  </div>
-                  <b>${m.totalDeliveryFee === 0 ? 'FREE' : money(m.totalDeliveryFee)}</b>
-                </label>
-              `).join('') : `<div class="muted" style="font-size:13px;padding:8px 0">Enter a valid 6-digit PIN code to view eligible delivery methods.</div>`}
-            </div>
-          </div>
+          <div class="field" id="checkoutDeliveryBox">${renderCheckoutDeliveryBox(q)}</div>
 
           <div class="field">
             <label>Payment Method</label>
-            <select id="cPay" onchange="saveCheckoutDraft(); state.paymentMethod=this.value; setLocal('paymentMethod', this.value); fetchServerCheckoutQuote().then(()=>{saveCheckoutDraft(); render(false);});">
+            <select id="cPay" onchange="state.paymentMethod=this.value; setLocal('paymentMethod', this.value); fetchServerCheckoutQuote().then(updateCheckoutQuoteUi);">
               <option value="Prepaid (Cashfree)" ${isCashfree ? 'selected' : ''}>Online Prepaid via Cashfree (${state.settings.prepaidDiscountPct || 3}% Bonus)</option>
               ${codAllowed ? `<option value="Cash on delivery" ${!isCashfree ? 'selected' : ''}>Cash on Delivery</option>` : ''}
             </select>
             <small class="muted" style="display:block;margin-top:4px">${isCashfree ? cfStatus : 'Pay in cash or UPI upon delivery.'}</small>
           </div>
-          <button type="submit" id="placeOrderBtn" class="iconbtn primary" style="width:100%" ${blocked || state.staticPreview ? 'disabled' : ''}>
-            ${state.staticPreview ? 'Connect Backend API for Checkout' : blocked ? 'Update PIN or Cart to Continue' : isCashfree ? `Pay ${money(q.total)} via Cashfree` : `Place COD Order · ${money(q.total)}`}
+          <button type="submit" id="placeOrderBtn" class="iconbtn primary" style="width:100%" ${blocked ? 'disabled' : ''}>
+            ${blocked ? 'Update PIN or Cart to Continue' : state.staticPreview ? `Place Demo Order · ${money(q.total)}` : isCashfree ? `Pay ${money(q.total)} via Cashfree` : `Place COD Order · ${money(q.total)}`}
           </button>
         </div>
       </form>
@@ -1240,15 +1333,7 @@ function checkoutPage() {
           <input id="checkoutCouponInput" placeholder="Coupon code" value="${esc(state.appliedCoupon)}" />
           <button type="button" class="iconbtn sm" onclick="applyCoupon($('#checkoutCouponInput').value)">Apply</button>
         </div>
-        <div class="summary">
-          <div class="row"><span>Subtotal</span><b>${money(q.subtotal)}</b></div>
-          <div class="row"><span>Coupon discount</span><b>− ${money(q.couponDiscount)}</b></div>
-          <div class="row"><span>Prepaid bonus</span><b>− ${money(q.prepaidDiscount)}</b></div>
-          ${q.taxAmount ? `<div class="row"><span>Taxes</span><b>${money(q.taxAmount)}</b></div>` : ''}
-          <div class="row"><span>Delivery (${esc(selMethod?.name || 'Shipping')})</span><b>${q.shippingFee === 0 ? 'FREE' : money(q.shippingFee)}</b></div>
-          ${q.handlingCharge ? `<div class="row"><span>Handling charge</span><b>${money(q.handlingCharge)}</b></div>` : ''}
-          <div class="row" style="padding-top:8px;border-top:1px solid #e6d9bb;font-size:15.5px"><span><b>Total Payable</b></span><b>${money(q.total)}</b></div>
-        </div>
+        <div class="summary" id="checkoutSummaryBox">${renderCheckoutSummaryRows(q)}</div>
         <p class="muted" style="font-size:12px;margin-top:10px">Need help? ${esc(state.settings.supportPhone || '')} · ${esc(state.settings.supportEmail || '')}</p>
       </div>
     </div>
@@ -1257,13 +1342,11 @@ function checkoutPage() {
 
 async function verifyCheckoutPin(pin) {
   if (!/^\d{6}$/.test(pin)) return;
-  saveCheckoutDraft();
   state.pin = pin;
   state.deliveryMethodId = '';
   updateBadges();
   await fetchServerCheckoutQuote();
-  saveCheckoutDraft();
-  render(false);
+  updateCheckoutQuoteUi();
 }
 
 async function placeOrder() {
@@ -1284,6 +1367,39 @@ async function placeOrder() {
     idempotencyKey: `idem_${state.sessionId}_${Object.entries(state.cart).map(([k, v]) => `${k}${v}`).join('')}_${Date.now().toString().slice(-6)}`
   };
   if (btn) btn.disabled = true;
+
+  if (state.staticPreview) {
+    const q = state.checkoutQuote || computeLocalQuote(payload.paymentMethod);
+    const ordNum = `AM${Date.now().toString().slice(-6)}`;
+    const demoOrder = {
+      id: ordNum,
+      orderNumber: ordNum,
+      date: new Date().toISOString().slice(0, 10),
+      status: 'Confirmed',
+      paymentMethod: payload.paymentMethod,
+      paymentStatus: payload.paymentMethod.toLowerCase().includes('prepaid') ? 'Paid' : 'Pending',
+      customer: { name: payload.name, phone: payload.phone, email: payload.email, pin: payload.pin, address: payload.address, city: payload.city },
+      slot: payload.slot,
+      deliveryMethodName: q.selectedDeliveryMethod?.name || 'Local Delivery (Demo)',
+      itemsList: q.items.map(i => ({ id: i.id, name: i.name, size: i.size, sku: i.sku || i.id.toUpperCase(), qty: i.qty, price: i.price, mrp: i.mrp, lineTotal: i.lineTotal })),
+      subtotal: q.subtotal,
+      coupon: q.couponCode || '',
+      couponDiscount: q.couponDiscount || 0,
+      prepaidDiscount: q.prepaidDiscount || 0,
+      taxAmount: 0,
+      shippingFee: q.shippingFee || 0,
+      handlingCharge: 0,
+      total: q.total,
+      trackingNote: 'Static proposal preview order stored locally in browser'
+    };
+    const savedDemo = getLocal('demoOrders', []);
+    setLocal('demoOrders', [demoOrder, ...savedDemo].slice(0, 20));
+    state.pin = payload.pin;
+    setLocal('customerInfo', { name: payload.name, phone: payload.phone, email: payload.email, pin: payload.pin, address: payload.address, city: payload.city });
+    toast('Demo proposal order placed');
+    finalizeOrderSuccess(demoOrder);
+    return;
+  }
 
   try {
     const res = await api('/api/orders', { method: 'POST', body: payload });
@@ -1375,6 +1491,16 @@ async function finalizeOrderSuccess(order) {
 
 // --- ORDERS, ACCOUNT & POLICIES ---
 async function loadMyOrders(lookup = '') {
+  if (state.staticPreview) {
+    const demos = getLocal('demoOrders', []);
+    if (lookup) {
+      const q = lookup.trim().toLowerCase();
+      state.ordersCache = demos.filter(o => o.orderNumber.toLowerCase().includes(q) || (o.customer?.phone || '').includes(q));
+    } else {
+      state.ordersCache = demos;
+    }
+    return;
+  }
   try {
     if (lookup) {
       const q = lookup.trim();
@@ -1614,6 +1740,17 @@ function contactPage() {
 }
 
 async function submitContactEnquiry() {
+  if (state.staticPreview) {
+    if ($('#enqTrap')?.value) return;
+    const refCode = `ENQ${Date.now().toString().slice(-6)}`;
+    const demos = getLocal('demoEnquiries', []);
+    demos.unshift({ id: `enq_${Date.now()}`, ref_code: refCode, enquiry_type: $('#enqType').value, order_number: $('#enqOrd')?.value.trim() || '', name: $('#enqName').value.trim(), phone: $('#enqPhone').value.trim(), email: $('#enqEmail').value.trim(), subject: $('#enqSub').value.trim(), message: $('#enqMsg').value.trim(), status: 'Pending', assigned_to: '' });
+    setLocal('demoEnquiries', demos.slice(0, 20));
+    toast(`Enquiry recorded (${refCode})`);
+    $('#enqSub').value = '';
+    $('#enqMsg').value = '';
+    return;
+  }
   try {
     const res = await api('/api/enquiries', {
       method: 'POST',

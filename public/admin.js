@@ -110,7 +110,7 @@
     }
     return `<div class="saas-root"><div class="sa-auth-page"><div class="sa-auth-card">
       <div class="sa-logo" style="margin-bottom:14px"><span class="sa-logo-mark">A</span><span>Amrit Commerce · Control Centre</span></div>
-      ${app().state?.staticPreview ? `<div style="margin-bottom:12px;padding:10px 12px;border-radius:8px;background:#fef3c7;border:1px solid #f59e0b;color:#78350f;font-size:12px"><b>Backend API Unavailable:</b> Admin authentication and SQLite management require hosting <code>server.js</code> on Node.js (&ge;22.5) and enabling the <code>/api/*</code> proxy in <code>netlify.toml</code>.</div>` : ''}
+      ${app().state?.staticPreview ? `<div style="margin-bottom:14px;padding:10px 12px;border-radius:8px;background:#fef3c7;border:1px solid #f59e0b;color:#78350f;font-size:12px"><b>Static Demo Mode:</b> Live SQLite persistence requires running <code>server.js</code> on Node.js. You can tour the Control Centre UI using the demo preview button below.<button type="button" class="sa-btn primary" style="width:100%;margin-top:10px" onclick="window.saEnterDemoPreview()">Open Admin Control Centre (Demo Preview)</button></div>` : ''}
       <h1 style="font-size:20px;margin:0 0 4px">Sign in</h1>
       <p style="color:#64748b;font-size:13px;margin-bottom:16px">Authorized staff access only.</p>
       <form style="display:grid;gap:12px" onsubmit="event.preventDefault(); window.saLoginSubmit();">
@@ -121,6 +121,40 @@
       <div style="margin-top:14px;text-align:center"><a href="#home" style="font-size:12.5px;color:#64748b">Return to Storefront</a></div>
     </div></div></div>`;
   }
+
+  window.saEnterDemoPreview = (skipRender = false) => {
+    const st = app().state;
+    let demoOrders = []; let demoLeads = []; let demoEnquiries = [];
+    try { demoOrders = JSON.parse(localStorage.getItem('amrit7-demoOrders') || '[]'); } catch {}
+    try { demoLeads = JSON.parse(localStorage.getItem('amrit7-demoLeads') || '[]'); } catch {}
+    try { demoEnquiries = JSON.parse(localStorage.getItem('amrit7-demoEnquiries') || '[]'); } catch {}
+    const rev = demoOrders.reduce((s, o) => s + Number(o.total || 0), 0);
+    S.authenticated = true;
+    S.demoPreview = true;
+    S.user = { id: 'demo', username: 'demo', name: 'Demo Presenter', role: 'super_admin' };
+    S.data = {
+      range: S.range,
+      metrics: { revenue: rev, netSales: rev, ordersCount: demoOrders.length, validOrdersCount: demoOrders.length, deliveredOrders: 0, cancelledOrders: 0, returnsCount: 0, refundsTotal: 0, aov: demoOrders.length ? Math.round(rev / demoOrders.length) : 0, customerCount: demoOrders.length, repeatRate: 0, pendingOrders: demoOrders.length, lowStockCount: 0, expiringBatchesCount: 6, leadsCount: demoLeads.length, qualifiedLeadsCount: 0, openQuotationsCount: 0, openLeadsCount: demoLeads.length, pendingEnquiriesCount: demoEnquiries.length },
+      dailySales: demoOrders.length ? [{ day: new Date().toISOString().slice(0, 10), revenue: rev, orders: demoOrders.length }] : [],
+      bestSellers: [], revenueByCategory: [], revenueByPaymentMethod: [], revenueByLocation: [], lowStockProducts: [], expiringBatches: [],
+      products: st.products || [],
+      b2b: st.b2b || [],
+      batches: (st.products || []).map(p => ({ id: `bat_${p.id}`, batch_no: `B-${p.id.toUpperCase()}-01`, product_name: p.name, warehouse: 'Main Cold Room', qty: p.stock ?? 25, damaged_qty: 0, mfg_date: '2026-11-26', exp_date: '' })),
+      movements: [], orders: demoOrders, customers: [], leads: demoLeads, enquiries: demoEnquiries,
+      returnRequests: [], abandonedCarts: [],
+      deliveryMethods: (st.deliveryMethods || []).map(m => ({ id: m.id, name: m.name, method_type: m.methodType, active: 1, cold_chain_supported: m.coldChainSupported ? 1 : 0, applicableCategories: [], regions: 'Configured Zone', serviceable_pins: '', min_order: 0, flat_charge: m.fee, per_kg_charge: 0, free_threshold: m.freeThreshold, estimated_range: m.estimatedRange, cod_eligible: m.codEligible ? 1 : 0, handling_charge: 0, max_weight_kg: 25, cutoff_time: '20:00', daily_capacity: 100 })),
+      warehouses: [{ id: 'wh_cold', name: 'Main Cold Room', code: 'WH-COLD-01', address: 'Sarkhej, Ahmedabad', pin: '380054', cold_storage: 1, active: 1 }],
+      distributors: [], wholesaleOrders: [], notificationTemplates: [], payments: [], mediaFiles: (st.products || []).map(p => p.img),
+      coupons: Object.values(st.coupons || {}).map(c => ({ ...c, min_order: c.minOrder || 0, usage_count: 0, usage_limit: 0, active: 1, scope: 'all', scope_value: '' })),
+      cms: st.cms || {},
+      settings: { business: st.settings || {}, integrations: {}, notifications: {} },
+      analytics: { funnel: { pageViews: 1, productViews: 0, searches: 0, addToCart: 0, checkoutStart: 0, purchases: demoOrders.length, abandonedCheckouts: 0 }, topSearches: [], zeroSearches: [], topViewed: [] },
+      staffUsers: [{ name: 'Demo Presenter', username: 'demo', email: 'demo@amrit.local', role: 'super_admin', active: 1, last_login_at: new Date().toISOString() }],
+      auditLogs: []
+    };
+    S._lastLoadedAt = Date.now();
+    if (!skipRender) app().render(false);
+  };
 
   window.saSetupSubmit = async () => {
     try {
@@ -707,7 +741,11 @@
   window.renderAdminPage = async () => {
     if (!S.authChecked) await checkAuth();
     if (!S.authenticated) return renderAuthPage();
-    if (!S.data || S._lastHashWasStorefront || (Date.now() - (S._lastLoadedAt || 0) > 2000)) {
+    if (S.demoPreview && (!S.data || S._lastHashWasStorefront)) {
+      S._lastHashWasStorefront = false;
+      window.saEnterDemoPreview(true);
+    }
+    if (!S.demoPreview && (!S.data || S._lastHashWasStorefront || (Date.now() - (S._lastLoadedAt || 0) > 2000))) {
       S._lastHashWasStorefront = false;
       try { await loadDashboard(); } catch { S.authenticated = false; return renderAuthPage(); }
     }
